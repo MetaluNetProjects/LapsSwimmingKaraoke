@@ -1,0 +1,5 @@
+#N canvas 0 0 261 222 12;
+#X obj 51 51 cnv 15 70 15 empty empty route:\$2 2 8 0 10 #e0e0e0 #404040 0;
+#X obj 19 141 parameter swimconfig \$1;
+#X obj 51 67 nbx 2 20 1 10 0 0 \$1-snd \$1-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X coords 0 -1 1 1 72 38 2 50 50;

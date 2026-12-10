@@ -1,0 +1,16 @@
+#N canvas 967 210 450 553 12;
+#X obj 37 186 vsl 20 170 0 100 0 0 MIC\$1_2MAIN-snd MIC\$1_2MAIN-rcv 2MAIN 0 -9 0 10 #fcfcfc #000000 #000000 0 1;
+#X obj 37 366 nbx 3 20 0 100 0 0 MIC\$1_2MAIN-snd MIC\$1_2MAIN-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X obj 136 245 parameter swimconfig MIC\$1_2MAIN;
+#X obj 76 186 vsl 20 170 0 100 0 0 MIC\$1_2RETURN\$1-snd MIC\$1_2RETURN\$1-rcv 2RTN\$1 0 -9 0 10 #fcfcfc #000000 #000000 0 1;
+#X obj 76 366 nbx 3 20 0 100 0 0 MIC\$1_2RETURN\$1-snd MIC\$1_2RETURN\$1-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X obj 135 272 parameter swimconfig MIC\$1_2RETURN\$1;
+#X obj 37 136 tgl 20 0 MIC\$1_MUTE-snd MIC\$1_MUTE-rcv MUTE 23 10 0 10 #fcfcfc #000000 #000000 0 1;
+#X obj 136 188 parameter swimconfig MIC\$1_MUTE;
+#X obj 38 49 vsl 20 50 -6 6 0 0 MIC\$1_ADJUST-snd MIC\$1_ADJUST-rcv ADJUST 0 -9 0 10 #fcfcfc #000000 #000000 0 1;
+#X obj 38 106 nbx 3 20 -6 6 0 0 MIC\$1_ADJUST-snd MIC\$1_ADJUST-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X obj 136 216 parameter swimconfig MIC\$1_ADJUST;
+#X obj 89 39 vu 10 120 MIC\$1-VU empty -1 -10 0 12 #404040 #000000 0 0;
+#X obj 37 392 route_gui mic\$1_routeA A;
+#X obj 37 434 route_gui mic\$1_routeB B;
+#X coords 0 -1 1 1 85 465 1 30 10;

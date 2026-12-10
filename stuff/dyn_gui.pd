@@ -1,0 +1,11 @@
+#N canvas 430 53 650 259 12;
+#X obj 58 74 hsl 170 20 -60 -15 0 0 \$1_GATE_THRESHOLD-snd \$1_GATE_THRESHOLD-rcv \$1_GATE_THRESHOLD 15 10 0 12 #fcfcfc #000000 #9f9f9f 0 1;
+#X obj 57 100 hsl 170 20 0 100 0 0 \$1_COMP-snd \$1_COMP-rcv \$1_COMP 15 10 0 12 #fcfcfc #000000 #9f9f9f 0 1;
+#X obj 57 126 hsl 170 20 0 100 0 0 \$1_MAKEUP-snd \$1_MAKEUP-rcv \$1_MAKEUP 15 10 0 12 #fcfcfc #000000 #9f9f9f 0 1;
+#X obj 238 73 nbx 5 20 -60 -15 0 0 \$1_GATE_THRESHOLD-snd \$1_GATE_THRESHOLD-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X obj 238 100 nbx 5 20 0 100 0 0 \$1_COMP-snd \$1_COMP-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X obj 238 127 nbx 5 20 0 100 0 0 \$1_MAKEUP-snd \$1_MAKEUP-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X obj 339 66 parameter swimconfig \$1_GATE_THRESHOLD;
+#X obj 338 92 parameter swimconfig \$1_COMP;
+#X obj 338 118 parameter swimconfig \$1_MAKEUP;
+#X coords 0 -1 1 1 250 100 1 50 50;

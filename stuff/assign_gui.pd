@@ -1,0 +1,15 @@
+#N canvas 0 0 677 244 12;
+#X obj 51 67 tgl 20 0 \$1_btn_1-snd \$1_btn_1-rcv 1 5 10 0 12 #fcfcfc #000000 #000000 0 1;
+#X obj 19 141 parameter swimconfig \$1_btn_1;
+#X obj 19 164 parameter swimconfig \$1_btn_2;
+#X obj 230 141 parameter swimconfig \$1_btn_3;
+#X obj 230 164 parameter swimconfig \$1_btn_4;
+#X obj 442 141 parameter swimconfig \$1_btn_5;
+#X obj 442 164 parameter swimconfig \$1_btn_6;
+#X obj 51 87 tgl 20 0 \$1_btn_2-snd \$1_btn_2-rcv 2 5 10 0 12 #fcfcfc #000000 #000000 0 1;
+#X obj 71 67 tgl 20 0 \$1_btn_3-snd \$1_btn_3-rcv 3 5 10 0 12 #fcfcfc #000000 #000000 0 1;
+#X obj 71 87 tgl 20 0 \$1_btn_4-snd \$1_btn_4-rcv 4 5 10 0 12 #fcfcfc #000000 #000000 0 1;
+#X obj 91 67 tgl 20 0 \$1_btn_5-snd \$1_btn_5-rcv 5 5 10 0 12 #fcfcfc #000000 #000000 0 1;
+#X obj 91 87 tgl 20 0 \$1_btn_6-snd \$1_btn_6-rcv 6 5 10 0 12 #fcfcfc #000000 #000000 0 1;
+#X obj 51 51 cnv 15 60 15 empty empty \$1 8 8 0 10 #e0e0e0 #404040 0;
+#X coords 0 -1 1 1 62 58 2 50 50;

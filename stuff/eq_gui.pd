@@ -1,0 +1,11 @@
+#N canvas 430 53 600 259 12;
+#X obj 58 74 hsl 170 20 0.03 15 1 0 \$1_EQ_F\$2-snd \$1_EQ_F\$2-rcv \$1_EQ_F\$2 15 10 0 12 #fcfcfc #000000 #9f9f9f 0 1;
+#X obj 339 66 parameter swimconfig \$1_EQ_F\$2;
+#X obj 57 100 hsl 170 20 -12 12 0 0 \$1_EQ_G\$2-snd \$1_EQ_G\$2-rcv \$1_EQ_G\$2 15 10 0 12 #fcfcfc #000000 #9f9f9f 0 1;
+#X obj 57 126 hsl 170 20 0.3 10 1 0 \$1_EQ_Q\$2-snd \$1_EQ_Q\$2-rcv \$1_EQ_Q\$2 15 10 0 12 #fcfcfc #000000 #9f9f9f 0 1;
+#X obj 338 92 parameter swimconfig \$1_EQ_G\$2;
+#X obj 338 118 parameter swimconfig \$1_EQ_Q\$2;
+#X obj 238 73 nbx 5 20 0.03 15 1 0 \$1_EQ_F\$2-snd \$1_EQ_F\$2-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X obj 238 100 nbx 5 20 -12 12 0 0 \$1_EQ_G\$2-snd \$1_EQ_G\$2-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X obj 238 127 nbx 5 20 0.3 10 1 0 \$1_EQ_Q\$2-snd \$1_EQ_Q\$2-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X coords 0 -1 1 1 250 100 1 50 50;

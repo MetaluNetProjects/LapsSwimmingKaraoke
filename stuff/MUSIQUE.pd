@@ -1,0 +1,10 @@
+#N canvas 1411 436 450 300 12;
+#X obj 73 134 eq_parametrique MUSIC 1;
+#X obj 74 47 noise~;
+#X obj 74 235 throw~ swim-out1;
+#X obj 73 174 eq_parametrique MUSIC 2;
+#X obj 73 90 audio_bypass MUSIC_EQ_BYPASS;
+#X connect 0 0 3 0;
+#X connect 3 0 2 0;
+#X connect 4 0 0 0;
+#X connect 4 1 2 0;

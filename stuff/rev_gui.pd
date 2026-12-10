@@ -1,0 +1,14 @@
+#N canvas 430 53 650 259 12;
+#X obj 58 74 hsl 170 20 0 100 0 0 \$1_REV_SIZE-snd \$1_REV_SIZE-rcv \$1_REV_SIZE 15 10 0 12 #fcfcfc #000000 #9f9f9f 0 1;
+#X obj 57 100 hsl 170 20 0.3 10 1 0 \$1_REV_DECAY-snd \$1_REV_DECAY-rcv \$1_REV_DECAY 15 10 0 12 #fcfcfc #000000 #9f9f9f 0 1;
+#X obj 57 126 hsl 170 20 0 150 0 0 \$1_REV_PREDELAY-snd \$1_REV_PREDELAY-rcv \$1_REV_PREDELAY 15 10 0 12 #fcfcfc #000000 #9f9f9f 0 1;
+#X obj 238 73 nbx 5 20 -60 -15 0 0 \$1_REV_SIZE-snd \$1_REV_SIZE-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X obj 238 100 nbx 5 20 0.3 10 1 0 \$1_REV_DECAY-snd \$1_REV_DECAY-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X obj 238 127 nbx 5 20 0 150 0 0 \$1_REV_PREDELAY-snd \$1_REV_PREDELAY-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X obj 339 66 parameter swimconfig \$1_REV_SIZE;
+#X obj 338 92 parameter swimconfig \$1_REV_DECAY;
+#X obj 338 118 parameter swimconfig \$1_REV_PREDELAY;
+#X obj 57 152 hsl 170 20 0 100 0 0 \$1_REV_DAMPING-snd \$1_REV_DAMPING-rcv \$1_REV_DAMPING 15 10 0 12 #fcfcfc #000000 #9f9f9f 0 1;
+#X obj 238 153 nbx 5 20 0 100 0 0 \$1_REV_DAMPING-snd \$1_REV_DAMPING-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X obj 338 144 parameter swimconfig \$1_REV_DAMPING;
+#X coords 0 -1 1 1 250 130 1 50 50;

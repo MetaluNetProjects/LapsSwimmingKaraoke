@@ -1,0 +1,4 @@
+#N canvas 580 138 450 300 12;
+#X obj 102 118 tgl 20 0 \$1-snd \$1-rcv \$1 0 -10 0 10 #fcfcfc #000000 #000000 0 1;
+#X obj 100 175 parameter swimconfig \$1;
+#X coords 0 -1 1 1 100 40 2 100 100;

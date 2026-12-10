@@ -1,0 +1,8 @@
+#N canvas 0 0 450 300 12;
+#X obj 57 33 inlet~;
+#X obj 58 111 throw~;
+#X obj 166 34 r \$1-snd;
+#X msg 166 59 set swim-out\$1;
+#X connect 0 0 1 0;
+#X connect 2 0 3 0;
+#X connect 3 0 1 0;
