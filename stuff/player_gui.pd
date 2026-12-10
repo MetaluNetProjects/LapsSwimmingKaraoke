@@ -1,4 +1,4 @@
-#N canvas 967 210 450 553 12;
+#N canvas 967 210 450 590 12;
 #X obj 37 186 vsl 20 170 0 100 0 0 MIC\$1_2MAIN-snd MIC\$1_2MAIN-rcv 2MAIN 0 -9 0 10 #fcfcfc #000000 #000000 0 1;
 #X obj 37 366 nbx 3 20 0 100 0 0 MIC\$1_2MAIN-snd MIC\$1_2MAIN-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
 #X obj 136 245 parameter swimconfig MIC\$1_2MAIN;
@@ -13,4 +13,7 @@
 #X obj 89 39 vu 10 120 MIC\$1-VU empty -1 -10 0 12 #404040 #000000 0 0;
 #X obj 37 392 route_gui mic\$1_routeA A;
 #X obj 37 434 route_gui mic\$1_routeB B;
-#X coords 0 -1 1 1 85 465 1 30 10;
+#X obj 38 488 nbx 5 20 -1e999 1e999 0 0 \$0-null PLAYER\$1_SCORE score 0 -6 0 10 #fcfcfc #000000 #000000 0 256;
+#X obj 67 536 tgl 20 0 PLAYER\$1_TEST_ON PLAYER\$1_TEST_ON test 0 -6 0 10 #fcfcfc #000000 #000000 0 1;
+#X obj 93 483 vsl 15 70 0 1 0 0 PLAYER\$1_TEST_DISTORT PLAYER\$1_TEST_DISTORT empty 0 -9 0 12 #fcfcfc #000000 #000000 0 1;
+#X coords 0 -1 1 1 85 550 1 30 10;

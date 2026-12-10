@@ -8,10 +8,13 @@
 #X obj 63 108 r MICS_REV_PREDELAY-snd;
 #X obj 63 133 delread~ \$0-del;
 #X obj 63 267 rev3~ 90 90 2000 30, f 21;
+#X obj 91 232 *~ -1;
 #X connect 0 0 5 0;
 #X connect 2 0 8 3;
 #X connect 3 0 8 2;
 #X connect 4 0 8 5;
 #X connect 6 0 7 0;
 #X connect 7 0 8 0;
+#X connect 7 0 9 0;
 #X connect 8 0 1 0;
+#X connect 9 0 8 1;
