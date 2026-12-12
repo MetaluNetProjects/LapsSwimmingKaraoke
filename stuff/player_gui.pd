@@ -1,4 +1,4 @@
-#N canvas 967 210 450 590 12;
+#N canvas 143 146 450 645 12;
 #X obj 37 186 vsl 20 170 0 100 0 0 MIC\$1_2MAIN-snd MIC\$1_2MAIN-rcv 2MAIN 0 -9 0 10 #fcfcfc #000000 #000000 0 1;
 #X obj 37 366 nbx 3 20 0 100 0 0 MIC\$1_2MAIN-snd MIC\$1_2MAIN-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
 #X obj 136 245 parameter swimconfig MIC\$1_2MAIN;
@@ -14,6 +14,14 @@
 #X obj 37 392 route_gui mic\$1_routeA A;
 #X obj 37 434 route_gui mic\$1_routeB B;
 #X obj 38 488 nbx 5 20 -1e999 1e999 0 0 \$0-null PLAYER\$1_SCORE score 0 -6 0 10 #fcfcfc #000000 #000000 0 256;
-#X obj 67 536 tgl 20 0 PLAYER\$1_TEST_ON PLAYER\$1_TEST_ON test 0 -6 0 10 #fcfcfc #000000 #000000 0 1;
-#X obj 93 483 vsl 15 70 0 1 0 0 PLAYER\$1_TEST_DISTORT PLAYER\$1_TEST_DISTORT empty 0 -9 0 12 #fcfcfc #000000 #000000 0 1;
-#X coords 0 -1 1 1 85 550 1 30 10;
+#X obj 31 513 cnv 20 83 96 empty empty fake\ singer 3 12 0 10 #e0e0e0 #404040 0;
+#X obj 36 536 tgl 20 0 PLAYER\$1_TEST_ON-snd PLAYER\$1_TEST_ON-rcv on 22 10 0 10 #feffc6 #000000 #000000 0 1;
+#X obj 38 560 hsl 70 15 0 1 0 0 PLAYER\$1_TEST_JUSTESSE-snd PLAYER\$1_TEST_JUSTESSE-rcv justesse 2 8 0 10 #feffc6 #000000 #0e4345 0 1;
+#X obj 38 576 hsl 70 15 0 1 0 0 PLAYER\$1_TEST_FORCE-snd PLAYER\$1_TEST_FORCE-rcv force 2 8 0 10 #feffc6 #000000 #0e4345 0 1;
+#X obj 38 593 hsl 70 15 0 1 0 0 PLAYER\$1_TEST_MONITOR-snd PLAYER\$1_TEST_MONITOR-rcv monitor 2 8 0 10 #feffc6 #000000 #0e4345 0 1;
+#X obj 122 583 parameter swimconfig PLAYER\$1_TEST_MONITOR;
+#X obj 122 560 parameter swimconfig PLAYER\$1_TEST_FORCE;
+#X obj 122 536 parameter swimconfig PLAYER\$1_TEST_JUSTESSE;
+#X obj 102 39 vsl 10 120 100 0 0 0 MIC\$1_DYNGAIN-null MIC\$1_DYNGAIN empty 0 -9 0 12 #ffc7c6 #000000 #000000 0 1;
+#X obj 122 513 parameter swimconfig PLAYER\$1_TEST_ON;
+#X coords 0 -1 1 1 85 600 1 30 10;
