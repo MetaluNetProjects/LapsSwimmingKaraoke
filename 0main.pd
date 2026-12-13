@@ -1,7 +1,7 @@
 #N canvas 0 85 1509 687 12;
 #X declare -path stuff/AutoPreset -path stuff -path stuff/scheduler;
 #X declare -path iemlib -lib iemlib -path zexy -lib zexy -path ggee -path mrpeach;
-#N canvas 755 643 690 403 guts 1;
+#N canvas 755 643 690 403 guts 0;
 #X obj 9 7 declare -path stuff/AutoPreset -path stuff -path stuff/scheduler, f 94;
 #X obj 13 113 open-stage-control;
 #N canvas 92 69 666 257 wavsdir 0;
@@ -240,5 +240,6 @@
 #X obj 1324 124 vradio 20 1 0 27 PLAYER2_PROGRESS-- PLAYER2_PROGRESS 2 0 -10 0 12 #fcfcfc #000000 #000000 0;
 #X obj 1346 124 vradio 20 1 0 27 PLAYER3_PROGRESS-- PLAYER3_PROGRESS 3 0 -10 0 12 #14e814 #000000 #000000 0;
 #X obj 1368 124 vradio 20 1 0 27 PLAYER4_PROGRESS-- PLAYER4_PROGRESS 4 0 -10 0 12 #fcfcfc #000000 #000000 0;
+#X obj 701 27 OSCinterface;
 #X connect 33 0 32 0;
 #X connect 34 0 32 0;
