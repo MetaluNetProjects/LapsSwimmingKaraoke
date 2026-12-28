@@ -1,0 +1,62 @@
+SWIMMING KARAOKE — SK25
+
+Ouvrir 0main.pd dans Pure Data. Utiliser ta console OpenStageControl séparée : son fichier JSON n'a pas été modifié. Ne lancer qu'une seule version du projet à la fois, car elles utilisent les mêmes ports OSC.
+
+L'apprentissage MIDI des dix sorties est expliqué dans GUIDE_MIDI_SK25.txt. Il accepte les CC et les pitch bends. Les adresses de la console figurent dans GUIDE_OSC_SORTIES.txt et restent compatibles avec SK24.
+
+SK25 est une copie de SK24 avec ses niveaux et affectations MIDI au moment de la copie. Ensuite, chaque version conserve ses propres réglages. Le dossier stuff doit permettre l'écriture. Le moteur audio s'active à l'ouverture : commencer à bas niveau.
+
+Les dépendances fournies dans le dossier sont destinées à Windows ; sur Mac, installer les versions des externals compatibles avec la machine et Pure Data.
+
+DÉMARRAGE
+
+1. Garder tous les éléments du dossier ensemble. Ouvrir 0main.pd avec Pure Data.
+2. Dans Pure Data, sélectionner la carte son et ses entrées/sorties. Le moteur audio s'active à l'ouverture : commencer à bas niveau.
+3. Dans Open Stage Control, ouvrir Console_OpenStageControl/SK_23_Gate.json. Les deux fichiers SVG doivent rester à côté du JSON.
+4. La console envoie vers 127.0.0.1:9000 et reçoit sur le port 8080. Appuyer sur load PD pour récupérer les valeurs actuelles.
+
+N'ouvrir qu'une instance du projet à la fois : SK21, SK22, SK23 et SK24 utilisent les mêmes ports OSC.
+
+GATE — MIC 1-4
+
+Le bloc est dans l'espace libre au-dessus de la dynamique commune. Les réglages sont communs aux quatre micros ; le traitement reste indépendant pour chaque micro. Une voix sur un micro n'ouvre pas le gate d'un autre micro.
+
+Le tracé vert IN montre le niveau avant gate. Le tracé orange OUT montre le niveau après gate, avant le compresseur et le make-up. Le trait jaune SEUIL indique le seuil réglé. À chaque mesure, le graphique suit le micro dont l'entrée est la plus forte et montre aussi sa propre sortie ; il ne s'agit pas d'une sommation audio. Si plusieurs micros chantent, le micro suivi peut changer.
+
+L'affichage montre des niveaux, pas une identification automatique du bruit : une voix faible et un bruit de même niveau peuvent être atténués de la même façon.
+
+RÉGLAGES
+
+- Seuil dB : niveau auquel l'atténuation commence. Il est réglé dans le bloc Gate et reste compatible avec les shows existants.
+- Ratio : intensité de l'expansion sous le seuil. 1 = pas d'expansion ; 2 correspond au réglage fixe initial de SK21 ; des valeurs plus élevées atténuent davantage.
+- Knee dB : largeur de la transition autour du seuil. 0 = transition franche ; une valeur plus grande l'adoucit.
+- Att ms : temps d'ouverture lorsque le niveau remonte.
+- Hold ms : durée pendant laquelle l'ouverture est maintenue après le passage sous la zone du seuil.
+- Rel ms : temps de retour vers l'atténuation lorsque le niveau baisse, après le maintien.
+- Max dB : atténuation maximale autorisée ; 0 laisse passer le signal, 80 autorise une atténuation très profonde.
+
+Valeurs de départ : ratio 2, knee 0 dB, attaque 10 ms, maintien 0 ms, release 300 ms, atténuation maximale 80 dB. Le seuil existant de SK21 est conservé. Ces valeurs reproduisent de très près le comportement précédent dans les essais numériques ; elles sont un point de départ à apprécier sur les voix réelles.
+
+Pour régler : faire chanter puis laisser un silence ; placer le seuil en observant IN et OUT, puis ajuster ratio et Max dB. Augmenter Hold ou Release si les fins de mots sont coupées ; augmenter Knee pour adoucir la transition. Les réglages trop sévères peuvent atténuer une voix faible.
+
+Le bouton all mics DYN OFF désactive le compresseur et le make-up ; le gate reste régi par son propre bouton GATE ON/OFF. Le gate est situé avant le calcul des voix du jeu : ses réglages peuvent aussi influencer la détection et le score, pas seulement le son des enceintes.
+
+SAUVEGARDE ET RAPPEL
+
+Les nouveaux paramètres sont enregistrés dans les shows avec save show, puis rappelés avec open show. Les shows se trouvent dans _SHOWS à côté de 0main.pd. Un show ancien qui ne contient pas ces paramètres conserve les valeurs de gate actuellement en mémoire : vérifier les réglages après ouverture. Utiliser load PD pour rafraîchir la console.
+
+ENTRÉES ET ALL > 1+2
+
+Les cases input choisissent l'entrée de chaque micro ; les valeurs de départ sont 3, 4, 5 et 6. ALL > 1+2 redirige temporairement les chemins vers la sortie 1 et copie le résultat sur 2 : les deux sorties sont identiques, en mono. Les routes mémorisées reviennent sur OFF. Les contributions musique de plusieurs chemins peuvent s'additionner, selon la logique du créateur.
+
+SIMULATIONS ET DÉPENDANCES
+
+Game Controls reste absent de la console. Le simulateur reste dans Pure Data et il est désactivé dans la configuration initiale ; un ancien show peut le réactiver. Les bibliothèques nécessaires pour Windows 64 bits sont incluses. Le planificateur non utilisé, conservé dans le patch du créateur, peut signaler au démarrage l'absence de schedule.txt.
+
+VÉRIFICATIONS
+
+Tests hérités de SK22 : niveaux faibles et forts, ratio, knee, réduction maximale, maintien, indépendance de deux micros, correspondance des niveaux du graphique, et comparaison de trois niveaux avec SK21. Tests dans Open Stage Control et Pure Data sans carte audio : réglage des sept paramètres, affichage dynamique, sauvegarde et rappel d'un show, routes et mode ALL > 1+2. Aucun essai n'a été réalisé sur la carte son, les enceintes, les micros réels, l'iPad ou le jeu Unity. Vérifier ces points en situation avant utilisation.
+
+En SK23 : essai du passage audio du gate actif, contourné puis réactivé ; essai de sauvegarde et rappel du bypass ; contrôle visuel des deux états. Ces essais ont été réalisés sans carte son réelle.
+
+Les bypass GATE et DYN sont indépendants : le gate agit en amont du compresseur et continue de fonctionner lorsque DYN est désactivé.

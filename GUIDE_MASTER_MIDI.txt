@@ -1,0 +1,45 @@
+SK25 — MASTER ET MUTE AVEC L'INTERFACE MIDI
+
+La neuvième tirette de l'iCON est prévue pour le volume MASTER général.
+Le bouton supérieur de sa tranche est prévu pour le MUTE général.
+Ces commandes agissent sur les mêmes réglages Master que la console
+OpenStageControl. Les niveaux de sortie 1 à 10 restent indépendants.
+
+OUVRIR LA FENÊTRE DE RÉGLAGE
+1. Ouvrir 0main.pd et sélectionner l'interface en entrée MIDI.
+2. Cliquer sur SORTIES_MIDI, puis sur MASTER_MIDI en bas de la fenêtre.
+
+TIRETTE MASTER
+L'affectation de l'ancienne sortie 9 a été reprise pour le Master. Avec
+l'iCON actuelle, bouger la tirette 9 jusqu'à atteindre ou traverser la
+valeur Master affichée : elle prend alors la main sans saut de volume.
+Pour refaire l'apprentissage : sous TIRETTE MASTER, cliquer APPRENDRE,
+puis bouger la commande choisie. CC_BEND 128 indique un pitch bend.
+MODE 0 convient aux tirettes absolues ; les modes 1 à 3 correspondent
+aux commandes CC relatives, comme pour les sorties.
+
+BOUTON MUTE
+Sous BOUTON MASTER MUTE, cliquer APPRENDRE puis appuyer UNE FOIS sur le
+bouton supérieur de la tranche 9. TYPE 0 signifie CC ; TYPE 1 signifie
+note MIDI. Ensuite, un appui coupe le Master ; un autre appui le rétablit.
+Le contrôle est prévu pour un bouton momentané, qui émet un message à
+l'appui et un message de relâchement. Si le comportement est différent,
+vérifier le mode MIDI du contrôleur avant l'exploitation. Le mode Learn
+écoute tout le MIDI reçu : bouger uniquement le bouton voulu pendant cet
+apprentissage.
+
+MÉMOIRE ET SORTIES
+L'affectation MIDI du Master est sauvegardée dans stuff/SK25_MASTER_midi.txt.
+Le niveau et le mute du Master utilisent la mémoire existante des paramètres
+SK25 et peuvent aussi être modifiés lors du chargement d'un show.
+Les niveaux des sorties sont inchangés et restent accessibles dans
+OpenStageControl et dans Pure Data. Les anciennes affectations MIDI qui
+coïncidaient avec la tirette 9 ont été libérées afin de ne pas piloter en
+même temps les sorties 9 ou 10. Celles-ci peuvent être réapprises avec
+d'autres commandes si nécessaire.
+
+ESSAI SUR PLACE
+Les messages MIDI ont été simulés dans Pure Data sous Windows. Vérifier
+l'iCON réelle : apprendre son bouton, tester le mute et le rattrapage,
+puis vérifier la réouverture et l'affichage dans OpenStageControl avant
+utilisation. Le Mac et l'interface réelle n'ont pas été testés ici.

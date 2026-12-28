@@ -1,0 +1,18 @@
+#N canvas 100 100 680 445 12;
+#X obj 51 51 cnv 15 70 15 empty empty route:\$2 2 8 0 10 #e0e0e0 #404040 0;
+#X obj 19 141 parameter swimconfig \$1;
+#X obj 51 67 nbx 2 20 1 10 0 0 \$1-snd \$1-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X text 20 205 Routage temporaire vers 1 sans modifier la valeur enregistree;
+#X obj 25 245 r \$1-snd;
+#X obj 25 290 f;
+#X obj 25 340 expr if($f2 != 0\, 1\, $f1);
+#X obj 25 385 s \$1-effective;
+#X obj 260 245 r COPY_1_TO_2-snd;
+#X obj 260 290 t b f;
+#X connect 4 0 5 0;
+#X connect 5 0 6 0;
+#X connect 6 0 7 0;
+#X connect 8 0 9 0;
+#X connect 9 0 5 0;
+#X connect 9 1 6 1;
+#X coords 0 -1 1 1 72 38 2 50 50;

@@ -1,0 +1,54 @@
+DIX SORTIES — ADRESSES OSC POUR OPENSTAGECONTROL
+
+L'interface existante n'a pas été modifiée. Dans OpenStageControl, créer dix
+faders dont les adresses d'envoi et de réception sont respectivement :
+
+Sortie 1  /SORTIE1_NIVEAU
+Sortie 2  /SORTIE2_NIVEAU
+Sortie 3  /SORTIE3_NIVEAU
+Sortie 4  /SORTIE4_NIVEAU
+Sortie 5  /SORTIE5_NIVEAU
+Sortie 6  /SORTIE6_NIVEAU
+Sortie 7  /SORTIE7_NIVEAU
+Sortie 8  /SORTIE8_NIVEAU
+Sortie 9  /SORTIE9_NIVEAU
+Sortie 10 /SORTIE10_NIVEAU
+
+Utiliser une valeur numérique par message, entre 0 et 127, par pas de 1 :
+0 = silence ; 127 = gain unitaire. Le gain varie linéairement, pas en dB.
+Exemple : /SORTIE3_NIVEAU 64 règle la sortie 3. Pure Data renvoie la valeur
+effective sur la même adresse lorsque le niveau change, y compris via MIDI.
+
+Pour demander toutes les valeurs actuelles, envoyer /SORTIES_REFRESH 1.
+Pure Data répond avec les dix adresses ci-dessus. Le bouton LOAD_PD existant
+déclenche également ce renvoi. Demander un rafraîchissement après ouverture ou
+reconnexion de l'interface : OSC en UDP ne garantit pas la livraison.
+
+Le réseau est inchangé : Pure Data reçoit la console sur le port UDP 9000 et
+envoie ses réponses à OpenStageControl sur 127.0.0.1:8080. Si l'iPad est utilisé
+avec OpenStageControl hébergé sur le Mac, il communique avec ce serveur selon la
+configuration réseau de celui-ci ; 127.0.0.1 désigne le Mac, pas l'iPad.
+
+Au chargement, les niveaux mémorisés dans SORTIES10_niveaux.txt sont
+appliqués. Les affectations MIDI sont
+dans SORTIES10_midi.txt. Extraire le projet dans un dossier accessible en écriture
+et sauvegarder ces deux fichiers. Les anciennes mémoires à huit sorties ne sont
+plus utilisées ; les huit valeurs de la copie de travail ont été reprises dans
+la nouvelle mémoire, avec les sorties 9 et 10 initialisées à zéro.
+
+En mode MIDI absolu, le contrôle ne reprend que lorsque le fader physique
+rejoint ou traverse le niveau actif, à une unité MIDI près. L'apprentissage
+mémorise le CC et le canal sans modifier le niveau audio. Les encodeurs
+relatifs disposent d'options supplémentaires décrites dans le guide MIDI.
+
+ESSAIS : le routage OSC et la mémoire ont été vérifiés avec des messages
+simulés dans Pd sous Windows, ainsi que l'algorithme de rattrapage. Un échange
+OSC aller-retour a aussi été vérifié localement sur des ports de test séparés.
+L'iPad, la M-VAVE, le réseau sur place, le Mac et la carte son réels doivent
+encore être vérifiés.
+
+COMPATIBILITÉ DU GRAPHIQUE DE GATE
+Le même graphique est envoyé sur /SK24_GATE_LEVELS et /SK23_GATE_LEVELS.
+Le JSON existant peut garder /SK23_GATE_LEVELS ; SC24 peut utiliser la nouvelle
+adresse. Les commandes de niveau /SORTIE1_NIVEAU à /SORTIE10_NIVEAU et le
+rafraîchissement /SORTIES_REFRESH restent inchangés.

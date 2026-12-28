@@ -1,0 +1,9 @@
+SK25 — APPRENTISSAGE MIDI DES DIX SORTIES
+
+Ouvrir 0main.pd, sélectionner le contrôleur dans les entrées MIDI de Pure Data, puis cliquer sur SORTIES_MIDI. Pour une sortie, cliquer APPRENDRE et bouger le fader ou la commande voulue. Les messages CC et pitch bend sont reconnus. La case CC_BEND affiche le numéro CC de 0 à 127, ou 128 pour un pitch bend ; CH indique le canal MIDI de Pure Data, qui inclut son numéro de port.
+
+Un pitch bend sélectionne automatiquement MODE 0. Pour un fader absolu, garder MODE 0 : rejoindre ou traverser la valeur active pour prendre la main sans saut. Les modes 1 à 3 restent disponibles pour les encodeurs CC relatifs. L'apprentissage ne change pas le niveau.
+
+Les affectations et les niveaux sont conservés dans stuff/SORTIES10_midi.txt et stuff/SORTIES10_niveaux.txt ; ces deux fichiers sont copiés depuis SK24 et changent ensuite indépendamment. Le dossier doit permettre l'écriture. Si l'ordre des interfaces MIDI change dans Pure Data, les numéros CH peuvent changer : refaire l'apprentissage si nécessaire.
+
+Les adresses OSC existantes de sortie et de refresh ne changent pas. Le vumètre gate conserve /SK24_GATE_LEVELS et /SK23_GATE_LEVELS pour compatibilité. Le fichier JSON OpenStageControl n'a pas été modifié.
