@@ -2,7 +2,7 @@
 #X declare -path stuff/AutoPreset -path stuff -path stuff/scheduler;
 #X declare -path dependances/iemlib -lib iemlib -path dependances/zexy -lib zexy -path dependances -path dependances/ggee -path dependances/midifile;
 #X declare -path iemlib -lib iemlib -path zexy -lib zexy -path dependances -path midifile;
-#N canvas 100 100 850 492 guts 1;
+#N canvas 100 100 850 492 guts 0;
 #X obj 9 7 declare -path stuff/AutoPreset -path stuff -path stuff/scheduler, f 94;
 #X obj 13 163 SK26_OpenStageControl;
 #N canvas 92 69 666 257 wavsdir 0;
