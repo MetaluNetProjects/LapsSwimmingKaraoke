@@ -1,5 +1,4 @@
 #N canvas 110 110 860 440 12;
-#X obj 50 50 hsl_gui BUS_B_XOVER_FREQ;
 #X obj 50 84 eq_gui RET_MEDBAS 1;
 #X obj 50 189 eq_gui RET_MEDBAS 2;
 #X obj 312 84 eq_gui RET_MEDBAS 3;
@@ -7,5 +6,6 @@
 #X obj 50 293 toggle_gui RET_MEDBAS_EQ_BYPASS;
 #X obj 50 365 loadbang;
 #X msg 50 395 \; RET_MEDBAS_EQ_Q3-rcv 1 \; RET_MEDBAS_EQ_G3-rcv 0 \; RET_MEDBAS_EQ_F3-rcv 1 \; RET_MEDBAS_EQ_Q4-rcv 1 \; RET_MEDBAS_EQ_G4-rcv 0 \; RET_MEDBAS_EQ_F4-rcv 1;
-#X connect 6 0 7 0;
+#X obj 50 50 hsl_gui_kHz BUS_B_XOVER_FREQ;
+#X connect 5 0 6 0;
 #X coords 0 -1 1 1 512 283 2 50 50;
