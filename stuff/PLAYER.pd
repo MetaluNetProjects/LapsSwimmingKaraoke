@@ -268,10 +268,10 @@
 #X text 39 555 RETOUR A - AIGUS;
 #X text 611 554 RETOUR B - MEDIUM / BAS;
 #X obj 29 10 adc~ \$1;
-#X obj 815 370 r PLAY_SOUND;
-#X obj 924 370 r STOP_SOUNDS;
 #X obj 815 423 multiwavplayer 6;
 #X obj 815 395 route \$1;
+#X obj 815 370 r PLAY_SPLASH;
+#X obj 924 370 r STOP_SPLASHES;
 #X connect 0 0 6 0;
 #X connect 1 0 3 0;
 #X connect 2 0 4 0;
@@ -342,8 +342,8 @@
 #X connect 66 0 67 0;
 #X connect 67 0 65 1;
 #X connect 70 0 60 0;
-#X connect 71 0 74 0;
-#X connect 72 0 73 1;
-#X connect 73 0 34 0;
-#X connect 73 0 53 0;
-#X connect 74 0 73 0;
+#X connect 71 0 34 0;
+#X connect 71 0 53 0;
+#X connect 72 0 71 0;
+#X connect 73 0 72 0;
+#X connect 74 0 71 1;
