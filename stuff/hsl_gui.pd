@@ -1,5 +1,5 @@
 #N canvas 580 138 450 361 12;
 #X obj 101 70 parameter swimconfig \$1;
-#X obj 109 107 hsl 170 20 0.03 15 1 0 \$1-snd \$1-rcv \$1 5 10 0 10 #fcfcfc #000000 #606060 0 1;
-#X obj 285 107 nbx 5 20 0.03 15 1 0 \$1-snd \$1-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
+#X obj 109 107 hsl 170 20 0 100 0 0 \$1-snd \$1-rcv \$1 5 10 0 10 #fcfcfc #000000 #606060 0 1;
+#X obj 285 107 nbx 5 20 0 100 0 0 \$1-snd \$1-rcv empty 0 -10 0 12 #fcfcfc #000000 #000000 0 256;
 #X coords 0 -1 1 1 250 30 2 100 100;

@@ -1,4 +1,4 @@
-#N canvas 456 0 1468 817 12;
+#N canvas 0 27 1409 817 12;
 #X declare -path stuff/AutoPreset -path stuff -path stuff/scheduler;
 #X declare -path dependances/iemlib -lib iemlib -path dependances/zexy -lib zexy -path dependances -path dependances/ggee -path dependances/midifile;
 #X declare -path iemlib -lib iemlib -path zexy -lib zexy -path dependances -path midifile;
@@ -44,6 +44,13 @@
 #X connect 4 0 3 1;
 #X restore 12 409 pd pas_utilisé_pour_l'instant;
 #X obj 9 32 declare -path dependances/iemlib -lib iemlib -path dependances/zexy -lib zexy -path dependances -path dependances/ggee -path dependances/midifile, f 100;
+#X obj 392 415 SK26_gate_controles;
+#X obj 392 450 SK26_MIDI_sorties;
+#X obj 9 70 declare -path iemlib -lib iemlib -path zexy -lib zexy -path dependances -path midifile, f 100;
+#X obj 392 259 PLAYER 1;
+#X obj 392 286 PLAYER 2;
+#X obj 392 312 PLAYER 3;
+#X obj 392 339 PLAYER 4;
 #N canvas 261 241 873 613 classement 0;
 #X obj 48 38 r PLAYER1_SCORE;
 #X obj 532 42 array define SCORETAB 4;
@@ -134,7 +141,6 @@
 #X connect 24 3 31 0;
 #X connect 25 0 26 0;
 #X connect 25 1 35 0;
-#X connect 26 0 24 0;
 #X connect 26 0 40 0;
 #X connect 27 0 26 1;
 #X connect 33 0 34 0;
@@ -159,13 +165,6 @@
 #X connect 55 0 43 0;
 #X connect 56 0 44 0;
 #X restore 486 257 pd classement;
-#X obj 392 415 SK26_gate_controles;
-#X obj 392 450 SK26_MIDI_sorties;
-#X obj 9 70 declare -path iemlib -lib iemlib -path zexy -lib zexy -path dependances -path midifile, f 100;
-#X obj 392 259 PLAYER 1;
-#X obj 392 286 PLAYER 2;
-#X obj 392 312 PLAYER 3;
-#X obj 392 339 PLAYER 4;
 #X connect 4 0 7 0;
 #X connect 5 0 3 0;
 #X connect 6 0 5 0;
@@ -234,8 +233,8 @@
 #X msg 1301 46 frerejacques;
 #X msg 1405 44 stop;
 #X obj 1301 124 vradio 20 1 0 27 PLAYER1_PROGRESS-- PLAYER1_PROGRESS 1 0 -10 0 12 #fcfcfc #000000 #000000 0;
-#X obj 1324 124 vradio 20 1 0 27 PLAYER2_PROGRESS-- PLAYER2_PROGRESS 2 0 -10 0 12 #14e814 #000000 #000000 0;
-#X obj 1346 124 vradio 20 1 0 27 PLAYER3_PROGRESS-- PLAYER3_PROGRESS 3 0 -10 0 12 #fcfcfc #000000 #000000 0;
+#X obj 1324 124 vradio 20 1 0 27 PLAYER2_PROGRESS-- PLAYER2_PROGRESS 2 0 -10 0 12 #fcfcfc #000000 #000000 0;
+#X obj 1346 124 vradio 20 1 0 27 PLAYER3_PROGRESS-- PLAYER3_PROGRESS 3 0 -10 0 12 #14e814 #000000 #000000 0;
 #X obj 1368 124 vradio 20 1 0 27 PLAYER4_PROGRESS-- PLAYER4_PROGRESS 4 0 -10 0 12 #fcfcfc #000000 #000000 0;
 #X obj 701 27 OSCinterface;
 #X obj 113 364 vsl_gui MUSIC_2ALL_A;
@@ -244,7 +243,6 @@
 #X obj 962 192 toggle_gui MICS_2A_MUTE;
 #X obj 1066 192 toggle_gui MICS_2B_MUTE;
 #X obj 960 239 vsl_gui MICS_2A_LEVEL;
-#X obj 699 214 hsl_gui BUS_A_XOVER_FREQ;
 #X obj 699 248 eq_gui RET_AIGUS 1;
 #X obj 699 353 eq_gui RET_AIGUS 2;
 #X obj 699 457 toggle_gui RET_AIGUS_EQ_BYPASS;
@@ -255,5 +253,8 @@
 #X obj 15 572 vsl_gui SPLASH_2MAIN;
 #X obj 113 572 vsl_gui SPLASH_2ALL_A;
 #X obj 222 572 vsl_gui SPLASH_2ALL_B;
+#X obj 699 214 hsl_gui_kHz BUS_A_XOVER_FREQ;
+#X obj 1216 673 hsl_gui SCORE_INSTANT_SPEED;
+#X obj 1216 706 hsl_gui SCORE_INSTANT_STRENGTH;
 #X connect 23 0 22 0;
 #X connect 24 0 22 0;
