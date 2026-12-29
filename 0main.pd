@@ -229,8 +229,7 @@
 #X obj 15 10 cnv 20 300 40 empty empty Swimming\ Karaoké 10 25 2 30 #e0e0e0 #404040 0;
 #X obj 698 166 toggle_gui MICS_DYN_BYPASS;
 #X obj 577 681 toggle_gui MICS_REV_BYPASS;
-#X obj 15 571 SK26_route_gui music_routemain main;
-#X obj 222 570 SK26_route_gui music_routesides sides;
+#X obj 157 306 SK26_route_gui music_routemain main;
 #X obj 1301 78 s PLAY_MIDI;
 #X msg 1301 46 frerejacques;
 #X msg 1405 44 stop;
@@ -253,5 +252,8 @@
 #X obj 959 442 SK26_entrees;
 #X obj 579 751 tgl 20 0 COPY_1_TO_2-snd COPY_1_TO_2-rcv ALL_TO_1+2 0 -10 0 10 #fcfcfc #000000 #000000 0 1;
 #X obj 1159 130 bng 20 250 50 0 SK26_MIDI_OPEN empty SORTIES_MIDI 23 10 0 12 #fcfcfc #000000 #000000;
-#X connect 24 0 23 0;
-#X connect 25 0 23 0;
+#X obj 15 572 vsl_gui SPLASH_2MAIN;
+#X obj 113 572 vsl_gui SPLASH_2ALL_A;
+#X obj 222 572 vsl_gui SPLASH_2ALL_B;
+#X connect 23 0 22 0;
+#X connect 24 0 22 0;
